@@ -1,5 +1,6 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
+import '../models/usuario.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._init();
@@ -17,7 +18,7 @@ class DatabaseHelper {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    return await openDatabase(
+    return openDatabase(
       path,
       version: 1,
       onCreate: _createDB,
@@ -35,19 +36,23 @@ class DatabaseHelper {
     ''');
   }
 
-  Future<int> insertUsuario(Map<String, dynamic> usuarioMap) async {
-    final db = await instance.database;
-    return await db.insert('usuarios', usuarioMap);
+  // INSERT
+  Future<int> insertUsuario(Usuario usuario) async {
+  final db = await database;
+  return await db.insert('usuarios', usuario.toMap());
   }
-
-  Future<Map<String, dynamic>?> getLastUsuario() async {
+ 
+  // GET LAST USER
+  Future<Usuario?> getLastUsuario() async {
     final db = await instance.database;
-    final result = await db.query(
+
+    final maps = await db.query(
       'usuarios',
       orderBy: 'id DESC',
       limit: 1,
     );
-    if (result.isEmpty) return null;
-    return result.first;
+
+    if (maps.isEmpty) return null;
+    return Usuario.fromMap(maps.first);
   }
 }

@@ -60,7 +60,7 @@ class _RegistroScreenState extends State<RegistroScreen> {
         telefono: _telefonoCtrl.text.trim(),
       );
 
-      final id = await DatabaseHelper.instance.insertUsuario(nuevo.toMap());
+      final id = await DatabaseHelper.instance.insertUsuario(nuevo);
       final usuarioGuardado = nuevo.copyWith(id: id);
 
       if (!mounted) return;

@@ -28,10 +28,8 @@ class MyApp extends StatelessWidget {
 class HomeBootstrap extends StatelessWidget {
   const HomeBootstrap({super.key});
 
-  Future<Usuario?> _loadLastUser() async {
-    final map = await DatabaseHelper.instance.getLastUsuario();
-    if (map == null) return null;
-    return Usuario.fromMap(map);
+  Future<Usuario?> _loadLastUser() {
+    return DatabaseHelper.instance.getLastUsuario();
   }
 
   @override
@@ -39,6 +37,7 @@ class HomeBootstrap extends StatelessWidget {
     return FutureBuilder<Usuario?>(
       future: _loadLastUser(),
       builder: (context, snapshot) {
+
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
@@ -46,7 +45,13 @@ class HomeBootstrap extends StatelessWidget {
         }
 
         final usuario = snapshot.data;
-        if (usuario == null) return const RegistroScreen();
+
+        // Si NO hay usuario guardado -> Registro
+        if (usuario == null) {
+          return const RegistroScreen();
+        }
+
+        // Si hay usuario -> Perfil
         return PerfilScreen(usuario: usuario);
       },
     );
