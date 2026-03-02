@@ -4,12 +4,21 @@ class Usuario {
   final String email;
   final String telefono;
 
-  Usuario({
+  const Usuario({
     this.id,
     required this.nombre,
     required this.email,
     required this.telefono,
   });
+
+  Usuario copyWith({int? id, String? nombre, String? email, String? telefono}) {
+    return Usuario(
+      id: id ?? this.id,
+      nombre: nombre ?? this.nombre,
+      email: email ?? this.email,
+      telefono: telefono ?? this.telefono,
+    );
+  }
 
   Map<String, dynamic> toMap() {
     return {
@@ -22,10 +31,10 @@ class Usuario {
 
   factory Usuario.fromMap(Map<String, dynamic> map) {
     return Usuario(
-      id: map['id'],
-      nombre: map['nombre'],
-      email: map['email'],
-      telefono: map['telefono'],
+      id: map['id'] as int?,
+      nombre: map['nombre'] as String,
+      email: map['email'] as String,
+      telefono: map['telefono'] as String,
     );
   }
 }

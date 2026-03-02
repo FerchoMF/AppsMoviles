@@ -34,4 +34,20 @@ class DatabaseHelper {
       )
     ''');
   }
+
+  Future<int> insertUsuario(Map<String, dynamic> usuarioMap) async {
+    final db = await instance.database;
+    return await db.insert('usuarios', usuarioMap);
+  }
+
+  Future<Map<String, dynamic>?> getLastUsuario() async {
+    final db = await instance.database;
+    final result = await db.query(
+      'usuarios',
+      orderBy: 'id DESC',
+      limit: 1,
+    );
+    if (result.isEmpty) return null;
+    return result.first;
+  }
 }
